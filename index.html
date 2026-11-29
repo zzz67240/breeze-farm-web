@@ -18,7 +18,8 @@
 <link rel="alternate" hreflang="x-default" href="https://breeze-farm-web.ooooooh.com/" />
 <script>
   // 第一次來、裝置語言不是中文的訪客 → 英文版；按過語言切換之後就照訪客的選擇（存在這台裝置）
-  try { if (!localStorage.getItem('bfLang') && !(navigator.languages || [navigator.language]).some(function (l) { return /^zh/i.test(l); })) location.replace('en/'); } catch (e) {}
+  // 搜尋引擎的爬蟲（Googlebot 的語言是英文）不跳轉，否則中文頁會被當成轉址、收錄不到
+  try { if (!/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent) && !localStorage.getItem('bfLang') && !(navigator.languages || [navigator.language]).some(function (l) { return /^zh/i.test(l); })) location.replace('en/'); } catch (e) {}
 </script>
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
