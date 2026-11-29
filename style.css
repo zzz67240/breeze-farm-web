@@ -81,6 +81,13 @@ a { color: inherit; }
   display: flex; align-items: center; justify-content: space-between;
   padding: 10px 20px;
 }
+.lang-switch {
+  margin-left: 0; margin-right: 12px; padding: 6px 12px; border-radius: 999px;
+  font-weight: 700; font-size: 0.9rem; color: var(--wood-dark); text-decoration: none;
+  border: 2px solid var(--wood-dark); background: rgba(255, 250, 239, 0.7); white-space: nowrap;
+}
+.lang-switch:hover { background: #fff6dc; }
+.lang-switch:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
 .wordmark {
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--font-display);
@@ -280,6 +287,7 @@ section[id] { scroll-margin-top: 64px; }
   font-size: 1rem;
   background: rgba(255, 250, 239, 0.55);
 }
+.stamp:lang(en) { font-size: 0.62rem; letter-spacing: 0; font-weight: 800; } /* 英文版的「New」三個字母：縮小才放得進圓圈 */
 
 /* ---------- 抬頭看看：整頁唯一的大場面，從田地長到雲上 ---------- */
 /* 上半是天空（跟城堡截圖的天空同色），截圖整片橫跨畫面，下半接截圖裡的雲地顏色，再用雲堤接回奶油色的紙 */
@@ -420,6 +428,7 @@ section[id] { scroll-margin-top: 64px; }
 /* ---------- 手機 ---------- */
 @media (max-width: 860px) {
   .nav-links { display: none; }
+  .lang-switch { margin-left: auto; } /* 手機版沒有選單連結：切換鈕靠右、貼著「立即遊玩」 */
   .feature, .feature-alt { grid-template-columns: 1fr; gap: 28px; max-width: 560px; margin: 0 auto; }
   .feature-alt .feature-frame { order: 0; }
   .feature-list { gap: 64px; }
@@ -465,6 +474,14 @@ section[id] { scroll-margin-top: 64px; }
   .faq-section { padding: 72px 16px 80px; }
 }
 
+/* 很窄的手機（約 360px）：導覽列的名稱、語言切換、立即遊玩不能被擠成兩行（英文版字比較長） */
+.wordmark, .btn-small, .lang-switch { white-space: nowrap; }
+@media (max-width: 400px) {
+  .nav-in { padding: 10px 14px; }
+  .wordmark { font-size: 0.98rem; gap: 6px; }
+  .lang-switch { margin-right: 8px; padding: 5px 10px; font-size: 0.85rem; }
+  .btn-small { padding-left: 14px; padding-right: 14px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
