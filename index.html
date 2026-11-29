@@ -6,10 +6,21 @@
 <meta name="description" content="微風農場：跟朋友一起玩的 3D 低多邊形農場遊戲。種菜收成、溪邊釣魚、作坊煮菜，也可以去朋友的田裡動點歪腦筋。手機、電腦打開網頁就能玩。" />
 <meta name="theme-color" content="#8cc9f1" />
 <meta property="og:type" content="website" />
+<meta property="og:locale" content="zh_TW" />
+<meta property="og:locale:alternate" content="en_US" />
 <meta property="og:title" content="微風農場 Breeze Farm" />
 <meta property="og:description" content="跟朋友一起種田，順便看看誰的田比較好偷。手機、電腦打開網頁就能玩。" />
 <meta property="og:image" content="https://breeze-farm-web.ooooooh.com/images/hero-day.jpg" />
 <title>微風農場 Breeze Farm</title>
+<link rel="canonical" href="https://breeze-farm-web.ooooooh.com/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://breeze-farm-web.ooooooh.com/" />
+<link rel="alternate" hreflang="en" href="https://breeze-farm-web.ooooooh.com/en/" />
+<link rel="alternate" hreflang="x-default" href="https://breeze-farm-web.ooooooh.com/" />
+<script>
+  // 第一次來、裝置語言不是中文的訪客 → 英文版；按過語言切換之後就照訪客的選擇（存在這台裝置）
+  // 搜尋引擎的爬蟲（Googlebot 的語言是英文）不跳轉，否則中文頁會被當成轉址、收錄不到
+  try { if (!/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent) && !localStorage.getItem('bfLang') && !(navigator.languages || [navigator.language]).some(function (l) { return /^zh/i.test(l); })) location.replace('en/'); } catch (e) {}
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,6 +38,7 @@
       <a href="#secrets">小祕密</a>
       <a href="#faq">常見問題</a>
     </nav>
+    <a class="lang-switch" href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
     <a class="btn btn-small" href="https://breeze-farm.web.app" target="_blank" rel="noopener">立即遊玩</a>
   </div>
 </header>
@@ -253,6 +265,8 @@
       p.querySelector('.packet-tear').textContent = open ? '再點一下收起來' : '點一下撕開';
     });
   });
+  // 語言切換：記住選擇，之後不再自動導向
+  document.querySelectorAll('.lang-switch').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem('bfLang', a.dataset.lang); } catch (e) {} }));
 </script>
 </body>
 </html>
