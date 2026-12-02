@@ -424,6 +424,9 @@ section[id] { scroll-margin-top: 64px; }
 }
 .site-footer p { margin: 4px 0; opacity: 0.92; }
 .site-footer .tech { opacity: 0.68; font-size: 0.82rem; }
+.site-footer a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer a:focus-visible { outline: 3px solid #ffe08a; outline-offset: 2px; }
+.site-footer .legal { margin-top: 14px; }
 
 /* ---------- 手機 ---------- */
 @media (max-width: 860px) {
