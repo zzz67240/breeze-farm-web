@@ -1,0 +1,5 @@
+/* 由 tools/build-fonts.py 產生，不要手改。字型授權：SIL Open Font License 1.1（Huninn：justfont；Noto Sans TC：Google／Adobe） */
+@font-face { font-family: 'Huninn'; font-style: normal; font-weight: 400; font-display: swap; src: url('Huninn-400.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Sans TC'; font-style: normal; font-weight: 400; font-display: swap; src: url('NotoSansTC-400.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Sans TC'; font-style: normal; font-weight: 500; font-display: swap; src: url('NotoSansTC-500.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Sans TC'; font-style: normal; font-weight: 700; font-display: swap; src: url('NotoSansTC-700.woff2') format('woff2'); }
